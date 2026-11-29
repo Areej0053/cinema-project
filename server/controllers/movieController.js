@@ -8,7 +8,9 @@ const allowedFields = [
   'releaseYear',
   'rating',
   'poster',
+  'collection',
 ];
+
 
 const getMovieData = (body) => {
   const data = {};

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
+  <rect width="400" height="600" fill="#111827"/>
+
+  <text x="200" y="280" text-anchor="middle"
+        font-family="Arial" font-size="32" fill="#ffffff">
+    CineVerse
+  </text>
+
+  <text x="200" y="320" text-anchor="middle"
+        font-family="Arial" font-size="18" fill="#9ca3af">
+    No Poster Available
+  </text>
+</svg>

@@ -32,6 +32,12 @@ const movieSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+
+    collection: {
+  type: String,
+  trim: true,
+  default: '',
+},
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

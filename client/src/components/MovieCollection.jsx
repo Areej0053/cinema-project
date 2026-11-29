@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import MovieCard from "./MovieCard";
 
@@ -14,8 +13,13 @@ export default function MovieCollection({ collection, movies }) {
       <div className="collection-header">
         <img
           className="collection-poster"
-          src={firstMovie.poster}
+          src={firstMovie.poster || "/default-poster.svg"}
           alt={`${collection.title} poster`}
+          onError={(e) => {
+            if (!e.currentTarget.src.endsWith("/default-poster.svg")) {
+              e.currentTarget.src = "/default-poster.svg";
+            }
+          }}
         />
 
         <div className="collection-info">

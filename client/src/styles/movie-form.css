@@ -1,0 +1,118 @@
+.movie-form-page {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 24px;
+  color: #ffffff;
+}
+
+.movie-form-page h1 {
+  font-size: 32px;
+  margin: 24px 0 10px;
+}
+
+.movie-form-page > p {
+  color: #9ca3af;
+  margin-bottom: 25px;
+}
+
+.movie-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #111827;
+  border: 1px solid #292d42;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.movie-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.movie-form input,
+.movie-form select,
+.movie-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  background: #0b1020;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.movie-form input:focus,
+.movie-form select:focus,
+.movie-form textarea:focus {
+  outline: 2px solid #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+.movie-form textarea {
+  resize: vertical;
+}
+
+.movie-form .details-button {
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+}
+
+.form-error {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.movie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.delete-button {
+  background: #dc2626;
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #b91c1c;
+}
+
+.movie-form button:disabled,
+.delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .movie-form-page {
+    margin: 20px auto;
+    padding: 16px;
+  }
+
+  .movie-form {
+    padding: 18px;
+  }
+
+  .movie-form-page h1 {
+    font-size: 26px;
+  }
+
+  .movie-actions {
+    flex-direction: column;
+  }
+}

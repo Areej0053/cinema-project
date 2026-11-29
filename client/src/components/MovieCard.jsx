@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 export default function MovieCard({ movie }) {
@@ -10,8 +9,13 @@ export default function MovieCard({ movie }) {
     >
       <article className="movie-card">
         <img
-          src={movie.poster}
+          src={movie.poster || "/default-poster.svg"}
           alt={`Poster of ${movie.title}`}
+          onError={(e) => {
+            if (!e.currentTarget.src.endsWith("/default-poster.svg")) {
+              e.currentTarget.src = "/default-poster.svg";
+            }
+          }}
         />
 
         <div className="movie-info">
