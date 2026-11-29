@@ -27,14 +27,16 @@ const movieSchema = new mongoose.Schema(
       max: 10,
       default: 0,
     },
-    posterUrl: {
+    poster: {
       type: String,
       trim: true,
       default: '',
     },
-    createdBy: {
+    owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+      required: true,
+      index: true,
     },
   },
   {

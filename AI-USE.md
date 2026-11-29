@@ -184,3 +184,46 @@ Full backend authentication, session persistence, authorization, and security te
 The team member is responsible for reviewing, understanding, testing, and maintaining the submitted implementation.
 
 This documentation will be updated if additional AI assistance is used during system integration, deployment, or final testing.
+
+---
+
+### Purpose of AI Usage
+
+ChatGPT was used to help review Sara's backend code and integrate it with the authentication and authorization features.
+
+### Areas of AI Assistance
+
+- Reviewing the Express server and MongoDB connection.
+- Integrating the backend and authentication branches.
+- Resolving Git merge conflicts.
+- Installing authentication dependencies.
+- Fixing connect-mongo compatibility.
+- Updating the Movie model and ownership field.
+- Improving movie CRUD operations.
+- Protecting movie routes using authentication and ownership middleware.
+- Improving input validation and error handling.
+- Configuring CORS, sessions, and CSRF protection.
+- Simplifying code and comments.
+- Checking JavaScript syntax and module imports.
+
+### Affected Files
+
+- `.gitignore`
+- `server/server.js`
+- `server/package.json`
+- `server/package-lock.json`
+- `server/config/db.js`
+- `server/config/session.js`
+- `server/models/Movie.js`
+- `server/controllers/movieController.js`
+- `server/routes/movieRoutes.js`
+
+### Verification and Testing
+
+The backend changes were applied manually. Syntax and import checks were performed during development.
+
+Full authentication, movie CRUD, session persistence, and ownership testing are still pending access to the team's MongoDB Atlas database.
+
+### Responsibility
+
+The team remains responsible for understanding the code, testing its functionality, and fixing any issues before the final submission.
