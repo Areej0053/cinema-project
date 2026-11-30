@@ -1,6 +1,7 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { getMovies } from "../services/movieApi";
 import collections from "../data/collections";
 import MovieFilters from "../components/MovieFilters";
@@ -17,26 +18,37 @@ export default function Explore() {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const loadMovies = async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      const data = await getMovies();
-      setMovies(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    loadMovies();
-  }, []);
+    let active = true;
 
-  const genres = ["All", ...new Set(movies.map((movie) => movie.genre))];
+    getMovies()
+      .then((data) => {
+        if (active) setMovies(data);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [retry]);
+
+  const loadMovies = () => {
+    setLoading(true);
+    setError("");
+    setRetry((previous) => previous + 1);
+  };
+
+  const genres = [
+    "All",
+    ...new Set(movies.map((movie) => movie.genre))
+  ];
 
   const searchText = search.trim().toLowerCase();
 
@@ -70,7 +82,7 @@ export default function Explore() {
         filteredMovies.filter(
           (movie) => movie.collection === collection.id
         )
-      ),
+      )
     }))
     .filter((collection) => collection.movies.length > 0);
 

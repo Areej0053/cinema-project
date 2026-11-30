@@ -8,360 +8,534 @@
 - **Team Members:** Areej, Waed, and Sara
 - **AI Tool:** ChatGPT (OpenAI)
 
-## 2. Purpose of AI Assistance
+## 2. Previous AI Usage Documentation
 
-During the development of CineVerse, ChatGPT was used as a learning and development assistant to support problem-solving, code implementation, debugging, user interface improvements, system integration, and project documentation.
+The earlier AI usage documentation has been preserved, including Milestone 1 and the initial stages of Milestone 2.
 
-AI assistance helped the team understand development concepts, troubleshoot technical issues, and improve the overall quality of the application.
+[View Previous AI Usage Documentation](./AI-USE-MILESTONE-1.md)
 
----
+This updated document describes AI assistance throughout the project, including the latest integration, database setup, debugging, and testing activities.
 
-## 3. Milestone 1 — Frontend Development
+## 3. Purpose of AI Assistance
 
-### 3.1 Project Setup and GitHub
+ChatGPT was used as a learning and development assistant throughout the development of CineVerse.
+
+AI assistance supported:
+
+- Understanding programming concepts.
+- Generating and reviewing code.
+- Troubleshooting technical problems.
+- Improving user interfaces.
+- Integrating frontend and backend functionality.
+- Understanding authentication and authorization.
+- Configuring databases.
+- Reviewing security considerations.
+- Managing Git and GitHub.
+- Preparing testing scenarios.
+- Writing project documentation.
+
+AI-generated code and suggestions were manually incorporated into the project.
+
+The team remains responsible for understanding, reviewing, testing, and maintaining the final application.
+
+## 4. Milestone 1 — Frontend Development
+
+### 4.1 Project Setup
+
+ChatGPT provided guidance for:
+
+- Creating a React application using Vite.
+- Organizing the project structure.
+- Understanding React components.
+- Managing GitHub branches.
+- Combining team members' contributions.
+- Resolving merge conflicts.
+
+### 4.2 Movie Discovery
 
 AI assistance was used for:
 
-- Understanding React and Vite project structure.
-- Managing GitHub repositories and branches.
-- Creating commits and pull requests.
-- Combining work from multiple team members.
-- Resolving merge conflicts.
-- Running development and production builds.
+- Movie cards.
+- Movie details pages.
+- Movie collections.
+- Search functionality.
+- Genre filtering.
+- Movie sorting.
+- Component reusability.
+- Navigation between pages.
 
-### 3.2 React Development
+### 4.3 Authentication Interfaces
 
 AI provided explanations and code suggestions for:
 
-- React components and JSX.
-- React Router navigation.
-- Movie cards and movie details pages.
-- Movie collections and expandable sections.
-- Search, filtering, and sorting functionality.
-- Component organization and reusability.
-- Login and registration form validation.
+- Login forms.
+- Registration forms.
+- Email validation.
+- Password validation.
+- Password visibility controls.
+- Form feedback.
 
-### 3.3 User Interface and Design
+Authentication in Milestone 1 was frontend-only.
 
-AI assisted with:
+### 4.4 User Interface
 
-- Explore page layout.
-- About page design.
-- CineVerse header and branding.
-- Login and registration interfaces.
-- Responsive layouts for mobile devices.
-- CSS styling and visual consistency.
+AI assistance supported:
 
-### 3.4 Debugging and Testing
-
-AI was used to assist with:
-
-- Identifying and fixing React development errors.
-- Understanding terminal messages.
-- Reviewing frontend validation.
-- Testing application navigation.
-- Running production builds.
-- Troubleshooting Git and deployment issues.
-
-### 3.5 Deployment
-
-AI provided guidance for deploying CineVerse using Render, including:
-
-- Build and publish settings.
-- React Router rewrite configuration.
-- GitHub integration.
-- Deployment verification.
-
-### 3.6 Team Responsibilities
-
-| Team Member | Main Responsibilities |
-|---|---|
-| Areej | Login and registration interfaces, validation, project integration, testing, and deployment |
-| Waed | Explore page, movie cards, movie data, searching, filtering, and sorting |
-| Sara | Navigation header and About page |
-
-### 3.7 Verification and Testing
-
-Milestone 1 testing included:
-
-- Navigation between application pages.
-- Movie search, filtering, and sorting.
-- Expandable movie collections.
-- Movie details and related movie navigation.
-- Login and registration form validation.
 - Responsive page layouts.
-- Production build verification.
-- Deployment checks.
+- CSS styling.
+- Navigation header.
+- About page.
+- Movie discovery interface.
+- Consistent cinematic visual design.
 
-### 3.8 Milestone 1 Limitations
+### 4.5 Deployment
 
-At the end of Milestone 1, CineVerse used a local JavaScript movie dataset. Authentication interfaces performed frontend validation only.
+AI provided guidance for:
 
-Real authentication, database integration, and backend functionality were planned for Milestone 2.
+- Render Static Site configuration.
+- GitHub integration.
+- Production build commands.
+- React Router rewrite rules.
+- Deployment troubleshooting.
 
----
+## 5. Milestone 2 — Full-Stack Development
 
-## 4. Milestone 2 — Full-Stack Development
+Milestone 2 extended CineVerse into a MERN application using MongoDB, Express.js, React, and Node.js.
 
-Milestone 2 focused on extending the existing CineVerse application into a full-stack application using MongoDB, Express.js, React, and Node.js.
-
-### 4.1 Team Responsibilities
+### 5.1 Team Responsibilities
 
 | Team Member | Main Responsibilities |
 |---|---|
-| Areej | Authentication, authorization, session management, security, and system integration |
-| Sara | Backend development, MongoDB integration, Movie model, and CRUD API operations |
-| Waed | Frontend API integration, movie components, and dynamic movie data |
+| Areej | Authentication, authorization, security, system integration, database setup, testing, and deployment |
+| Sara | Backend development, MongoDB models, and movie CRUD API operations |
+| Waed | Frontend development, movie components, dynamic movie data, and API integration |
 
-Additional improvements were integrated with AI assistance.
+AI assistance was used to support the integration and improvement of the team members' contributions.
 
-### 4.2 Authentication and Authorization
+### 5.2 Authentication
 
-**Team Member:** Areej
+ChatGPT provided explanations, implementation guidance, and generated code for:
 
-ChatGPT was used to provide implementation guidance, code suggestions, and explanations for:
-
-- Creating the Mongoose User model.
-- Implementing user registration.
+- Creating the User model.
+- User registration.
 - Password hashing using bcrypt.
-- Implementing login and logout.
+- User login.
+- User logout.
 - Retrieving the currently authenticated user.
-- Configuring session-based authentication.
-- Configuring MongoDB session storage.
-- Configuring CORS and HTTP cookies.
-- Developing authentication middleware.
-- Developing movie ownership middleware.
-- Implementing CSRF protection.
-- Creating the React authentication context.
-- Connecting login and registration pages to the authentication API.
-- Updating navigation based on authentication status.
-- Implementing protected routes.
-- Configuring environment variables.
-- Preparing authentication and security testing scenarios.
+- Express session configuration.
+- MongoDB session storage.
+- HTTP-only cookies.
+- Authentication middleware.
+- React authentication context.
+- Protected routes.
+- Authentication-related validation.
+- Navigation based on authentication status.
 
-### 4.3 Backend Integration
+### 5.3 Authorization and Ownership
 
-ChatGPT was used to review Sara's backend implementation and assist with integrating it with the authentication and authorization features.
+AI assistance supported the implementation of:
 
-Areas of assistance included:
+- Movie ownership references.
+- Backend ownership verification.
+- Authentication requirements for movie creation.
+- Owner-only movie updates.
+- Owner-only movie deletion.
+- Frontend ownership checks.
+- Conditional display of movie management controls.
+
+AI also explained the difference between authentication and authorization.
+
+Authentication determines the identity of a user.
+
+Authorization determines which operations that user is permitted to perform.
+
+### 5.4 Backend Integration
+
+ChatGPT assisted with:
 
 - Reviewing the Express server structure.
-- Reviewing the MongoDB connection configuration.
-- Integrating backend and authentication branches.
-- Resolving Git merge conflicts.
-- Installing authentication dependencies.
-- Fixing connect-mongo compatibility.
+- Integrating the authentication and backend branches.
+- Reviewing database configuration.
 - Updating the Movie model.
-- Adding the movie ownership field.
-- Improving movie CRUD operations.
-- Protecting movie routes using authentication and ownership middleware.
-- Improving input validation and error handling.
-- Configuring CORS, sessions, and CSRF protection.
-- Adding support for movie collections.
-- Simplifying code and comments.
-- Checking JavaScript syntax and module imports.
+- Improving movie CRUD controllers.
+- Protecting movie routes.
+- Configuring middleware.
+- Improving error handling.
+- Improving server-side validation.
+- Reviewing package dependencies.
+- Resolving compatibility issues.
 
-### 4.4 Frontend Integration
+### 5.5 Frontend API Integration
 
-ChatGPT assisted with reviewing Waed's frontend implementation and connecting the existing React application to the backend API.
+AI assistance was used for:
 
-Areas of assistance included:
-
-- Integrating the frontend branch.
-- Updating the movie API service.
-- Retrieving movie data from the backend.
-- Replacing static movie data with API requests.
+- Connecting React to the Express API.
+- Creating and improving API request functions.
+- Fetching movie records from MongoDB.
+- Replacing local movie data with API responses.
 - Updating the Explore page.
 - Updating the Movie Details page.
-- Connecting movie collections to database records.
-- Preserving search, filtering, and sorting functionality.
-- Updating movie navigation to use MongoDB document IDs.
+- Supporting MongoDB document IDs.
+- Preserving movie collections.
+- Preserving search, filtering, and sorting.
 - Implementing loading, error, and empty states.
-- Displaying movie management actions according to ownership.
 
-### 4.5 Movie CRUD Interfaces
+### 5.6 Movie CRUD Interfaces
 
-AI-generated code suggestions and implementation guidance were used to develop:
+AI-generated code and suggestions supported:
 
 - Add Movie page.
 - Edit Movie page.
 - Reusable MovieForm component.
 - Delete Movie functionality.
-- Movie deletion confirmation.
-- Movie form validation.
-- Form submission feedback.
-- Protected movie management routes.
-- Frontend ownership checks.
-- Navigation after successful movie creation, updating, or deletion.
+- Delete confirmation.
+- Form validation.
+- Error feedback.
+- Navigation after successful operations.
+- Ownership-based movie management controls.
 
-Server-side authentication and authorization were also implemented to prevent unauthorized movie management.
+### 5.7 Database Configuration
 
-### 4.6 User Interface Improvements
+ChatGPT provided step-by-step guidance for:
 
-AI assistance was used for:
+- Creating a MongoDB Atlas project.
+- Creating a cloud database cluster.
+- Configuring a database user.
+- Restricting database permissions.
+- Configuring network access.
+- Preparing the database connection string.
+- Configuring backend environment variables.
+- Verifying the MongoDB connection.
+- Troubleshooting database authentication errors.
 
-- Styling the Add Movie and Edit Movie pages.
-- Improving movie management buttons.
-- Styling form inputs and validation messages.
-- Creating a default movie poster.
-- Handling missing or unavailable movie images.
-- Maintaining the existing CineVerse dark theme.
-- Adding responsive CSS rules.
+Database credentials are stored privately and are not included in the repository.
 
-### 4.7 Git and System Integration
+### 5.8 MongoDB Connection Troubleshooting
 
-AI provided step-by-step guidance for:
-
-- Fetching team members' branches.
-- Creating the milestone-2-integration branch.
-- Merging authentication, backend, and frontend implementations.
-- Resolving integration conflicts.
-- Reviewing modified and newly created files.
-- Preparing Git commits.
-- Troubleshooting PowerShell commands.
-- Protecting sensitive environment variables from Git tracking.
-
-### 4.8 Debugging and Dependency Management
+During local development, MongoDB Atlas SRV DNS resolution failed.
 
 ChatGPT assisted with:
 
-- Resolving backend dependency compatibility issues.
-- Identifying missing frontend files.
-- Resolving unresolved module imports.
-- Troubleshooting Vite production build errors.
-- Reviewing npm security audit results.
-- Providing commands to address dependency vulnerabilities.
-- Preparing build verification steps.
+- Understanding DNS resolution errors.
+- Checking MongoDB Atlas SRV records.
+- Testing alternative DNS servers.
+- Reviewing the connection string configuration.
+- Troubleshooting database authentication.
+- Providing a temporary local DNS workaround.
 
----
+The backend successfully connected to MongoDB Atlas using the temporary workaround.
 
-## 5. Files Affected by AI Assistance
+The workaround is documented in README.md and is not hard-coded into the production application.
 
-The following lists include the main files created or modified with AI assistance during Milestone 2.
+### 5.9 Database Seeding
 
-### 5.1 Backend
+The original Milestone 1 dataset contained 43 movies.
 
-- server/server.js
-- server/package.json
-- server/package-lock.json
-- server/config/db.js
-- server/config/session.js
-- server/models/User.js
-- server/models/Movie.js
-- server/controllers/authController.js
-- server/controllers/movieController.js
-- server/routes/authRoutes.js
-- server/routes/movieRoutes.js
-- Authentication and authorization middleware files.
+ChatGPT generated and helped integrate the `server/seedMovies.js` script to:
 
-### 5.2 Frontend
+- Read the original movie dataset.
+- Preserve movie information.
+- Preserve the six original movie collections.
+- Assign movies to an existing registered user.
+- Import movie records into MongoDB.
+- Prevent repeated imports when records already exist.
 
-- client/src/App.jsx
-- client/src/main.jsx
-- client/src/context/AuthContext.jsx
-- client/src/components/Header.jsx
-- client/src/components/ProtectedRoute.jsx
-- client/src/components/MovieCard.jsx
-- client/src/components/MovieCollection.jsx
-- client/src/components/MovieForm.jsx
-- client/src/pages/Login.jsx
-- client/src/pages/Register.jsx
-- client/src/pages/Explore.jsx
-- client/src/pages/MovieDetails.jsx
-- client/src/pages/AddMovie.jsx
-- client/src/pages/EditMovie.jsx
-- client/src/services/movieApi.js
-- client/src/data/collections.js
-- client/src/styles/movie-form.css
-- client/public/default-poster.svg
+The script was executed locally, and the imported movies were verified through the application.
 
-### 5.3 Configuration and Documentation
+### 5.10 Dynamic About Page
 
-- .gitignore
+AI-generated code was used to update the About page.
+
+The updated implementation:
+
+- Retrieves movie records from the backend API.
+- Calculates movie statistics dynamically.
+- Displays loading and error states.
+- Reflects the full-stack application architecture.
+- Preserves the existing application design.
+
+### 5.11 Security
+
+ChatGPT provided security-related explanations and implementation suggestions for:
+
+- Password hashing.
+- Session-based authentication.
+- HTTP-only cookies.
+- Production secure cookie settings.
+- Cross-Origin Resource Sharing (CORS).
+- Request origin validation for CSRF protection.
+- Server-side authorization.
+- Movie ownership verification.
+- Sensitive environment variables.
+- Git ignore configuration.
+- Restricted MongoDB database permissions.
+- Rotating sensitive credentials when necessary.
+- Dependency vulnerability review.
+
+These measures require continued human review and testing.
+
+### 5.12 Code Quality and ESLint
+
+ChatGPT assisted with identifying and resolving ESLint errors.
+
+The main improvements included:
+
+- Separating the authentication hook from the authentication provider.
+- Creating `client/src/context/useAuth.js`.
+- Updating authentication imports.
+- Improving asynchronous authentication checks.
+- Correcting React effect-related state updates.
+- Improving the Explore page data-loading process.
+- Refactoring Edit Movie state handling.
+- Removing trailing whitespace.
+- Updating release year validation.
+- Correcting the browser page title.
+
+The final frontend ESLint command completed successfully.
+
+### 5.13 Dependency Management
+
+AI provided guidance for:
+
+- Installing project dependencies.
+- Reviewing npm audit results.
+- Identifying vulnerable dependencies.
+- Reviewing development and production dependencies separately.
+- Updating the Nodemon development dependency.
+- Avoiding unnecessary forced dependency updates.
+- Running final dependency audits.
+- Verifying the production build.
+
+The final frontend and backend dependency audits reported zero known vulnerabilities at the time of testing.
+
+### 5.14 Git and GitHub Integration
+
+ChatGPT assisted with:
+
+- Fetching team branches.
+- Creating the Milestone 2 integration branch.
+- Integrating authentication, backend, and frontend contributions.
+- Resolving merge conflicts.
+- Reviewing modified files.
+- Identifying accidentally created duplicate files.
+- Removing an obsolete Git repository reference.
+- Checking that sensitive environment files were ignored.
+- Preparing Git commits.
+- Preserving previous milestone documentation.
+
+The main integration branch is:
+
+`milestone-2-integration`
+
+### 5.15 Documentation
+
+AI-generated documentation drafts were used for:
+
+- README.md.
+- AI-USE.md.
+- Installation instructions.
 - Environment variable configuration.
-- README.md
-- AI-USE.md
+- Application architecture.
+- API endpoint documentation.
+- Security documentation.
+- Testing summaries.
+- Deployment configuration.
+- Milestone comparison.
 
----
+The original Milestone 1 README was preserved separately as:
 
-## 6. Nature of AI Assistance
+`README-MILESTONE-1.md`
 
-ChatGPT provided:
+The previous AI usage documentation was preserved as:
 
-- Technical explanations.
-- Implementation guidance.
-- Code generation and suggestions.
-- Code review recommendations.
-- Debugging assistance.
-- Security recommendations.
-- Git and terminal commands.
-- Documentation drafts.
-- Testing and deployment guidance.
+`AI-USE-MILESTONE-1.md`
 
-AI-generated code was used and adapted within the project, including integration with the existing CineVerse application.
+## 6. Main Files Affected by AI Assistance
 
-The team manually incorporated the changes into the project through its development workflow.
+The following files were created, modified, reviewed, or integrated with AI assistance.
 
----
+### 6.1 Backend Files
 
-## 7. Human Review and Testing
+- `server/server.js`
+- `server/package.json`
+- `server/package-lock.json`
+- `server/config/db.js`
+- `server/config/cors.js`
+- `server/config/session.js`
+- `server/models/User.js`
+- `server/models/Movie.js`
+- `server/controllers/authController.js`
+- `server/controllers/movieController.js`
+- `server/routes/authRoutes.js`
+- `server/routes/movieRoutes.js`
+- `server/middleware/requireAuth.js`
+- `server/middleware/requireOwner.js`
+- `server/middleware/csrfProtection.js`
+- `server/seedMovies.js`
 
-The team remains responsible for reviewing the generated code, understanding its functionality, identifying errors, and verifying the final implementation.
+### 6.2 Frontend Files
 
-### 7.1 Completed Verification
+- `client/index.html`
+- `client/src/App.jsx`
+- `client/src/main.jsx`
+- `client/src/context/AuthContext.jsx`
+- `client/src/context/useAuth.js`
+- `client/src/components/Header.jsx`
+- `client/src/components/ProtectedRoute.jsx`
+- `client/src/components/MovieCard.jsx`
+- `client/src/components/MovieCollection.jsx`
+- `client/src/components/MovieForm.jsx`
+- `client/src/pages/Login.jsx`
+- `client/src/pages/Register.jsx`
+- `client/src/pages/Explore.jsx`
+- `client/src/pages/MovieDetails.jsx`
+- `client/src/pages/AddMovie.jsx`
+- `client/src/pages/EditMovie.jsx`
+- `client/src/pages/About.jsx`
+- `client/src/services/movieApi.js`
+- `client/src/data/collections.js`
+- `client/src/styles/movie-form.css`
+- `client/public/default-poster.svg`
 
-- Frontend dependency installation.
-- Backend JavaScript syntax checks.
-- Backend module import checks.
-- Git branch integration.
-- Resolution of frontend build errors.
-- Successful frontend production build.
-- Review of npm security audit results.
+### 6.3 Configuration and Documentation
 
-### 7.2 Pending Verification
+- `.gitignore`
+- Environment variable configuration.
+- `README.md`
+- `README-MILESTONE-1.md`
+- `AI-USE.md`
+- `AI-USE-MILESTONE-1.md`
 
-The following testing activities remain pending:
+## 7. Examples of AI Assistance
 
-- MongoDB Atlas connection verification.
-- User registration and password storage.
-- Login and logout functionality.
-- Session persistence.
-- Authentication cookie behavior.
-- Movie creation, retrieval, updating, and deletion.
-- Movie ownership enforcement.
-- Unauthorized access prevention.
-- CSRF protection testing.
-- Combined search, filtering, and sorting with live data.
-- Responsive interface verification.
-- Final dependency audit verification.
+The following are representative examples of tasks for which AI assistance was requested:
+
+| Task | AI Assistance |
+|---|---|
+| User authentication | Implementation guidance and generated code |
+| Password hashing | Explanation and bcrypt integration |
+| Session management | Configuration guidance and debugging |
+| Movie ownership | Middleware implementation and explanations |
+| Movie CRUD | Code suggestions and integration |
+| React API integration | Request functions and component updates |
+| MongoDB Atlas | Database configuration guidance |
+| MongoDB DNS errors | Troubleshooting and temporary workaround |
+| Movie seeding | Generated import script |
+| ESLint errors | Error analysis and corrected React code |
+| Dependency vulnerabilities | Audit analysis and dependency update commands |
+| Documentation | Generated and revised Markdown documentation |
+| Testing | Manual test scenarios and verification guidance |
+
+## 8. Human Review and Testing
+
+AI-generated suggestions were manually applied to the project.
+
+Manual testing was performed using the application, browser developer tools, VS Code, PowerShell, and MongoDB Atlas.
+
+### 8.1 Completed Local Testing
+
+| Test | Result |
+|---|---|
+| MongoDB Atlas connection | Passed using local DNS workaround |
+| Backend health endpoint | Passed |
+| Initial movie import | Passed |
+| Retrieval of 43 movies | Passed |
+| User registration | Passed |
+| User login | Passed |
+| User logout | Passed |
+| Session persistence after refresh | Passed |
+| Incorrect password rejection | Passed |
+| Duplicate email rejection | Passed |
+| Movie creation | Passed |
+| Movie retrieval | Passed |
+| Movie editing | Passed |
+| Movie deletion | Passed |
+| Protected route navigation | Passed |
+| Ownership restrictions | Passed |
+| Unauthorized update rejection | Passed |
+| Unauthorized delete rejection | Passed |
+| Movie search | Passed |
+| Genre filtering | Passed |
+| Movie sorting | Passed |
+| Movie collections | Passed |
+| Related movies | Passed |
+| Dynamic About page | Passed |
+
+Ownership testing was performed using two separate registered accounts to verify that one user could not modify another user's movie.
+
+### 8.2 Code Verification
+
+| Verification | Result |
+|---|---|
+| Frontend ESLint | Passed |
+| Frontend production build | Passed |
+| Frontend npm audit | 0 reported vulnerabilities |
+| Backend npm audit | 0 reported vulnerabilities |
+| Git whitespace verification | Passed |
+| Sensitive backend environment file ignored by Git | Verified |
+
+### 8.3 Pending Verification
+
+The following activities remain pending:
+
+- Additional direct API security tests.
+- CSRF request origin testing.
+- Invalid movie ID testing.
+- Additional server-side input validation testing.
+- Final responsive design verification.
 - Full-stack deployment on Render.
-- Production environment testing.
+- Production authentication testing.
+- Production cookie behavior verification.
+- Production movie CRUD testing.
+- Final submission preparation.
 
-This section will be updated after the remaining testing and deployment activities are completed.
+This section will be updated after the remaining activities are completed.
 
----
+## 9. Deployment Assistance
 
-## 8. Limitations
+ChatGPT provided guidance for preparing the deployment of CineVerse using:
 
-AI-generated suggestions and code may contain errors, security issues, or compatibility problems that require human review and modification.
+- Render Static Sites for the React frontend.
+- Render Web Services for the Express backend.
+- MongoDB Atlas for cloud database storage.
+- Production environment variables.
+- Frontend API URL configuration.
+- CORS configuration.
+- Production cookie configuration.
+- React Router rewrite rules.
+- Backend health checks.
 
-Although authentication, authorization, database integration, and movie CRUD functionality have been implemented for Milestone 2, their complete runtime behavior has not yet been verified against the team's MongoDB Atlas database.
+Milestone 2 production deployment and verification are pending at the time of this update.
 
-A successful frontend production build does not guarantee that all backend and database operations work correctly.
+## 10. Limitations of AI Assistance
 
-The team is responsible for completing the required testing before submitting the application.
+AI-generated code and suggestions may contain errors, security issues, or compatibility problems.
 
----
+A successful production build does not guarantee that all application functionality works correctly.
 
-## 9. AI Usage Declaration
+A dependency audit reporting zero vulnerabilities does not guarantee that the application is completely secure.
 
-ChatGPT was used as a supporting learning and development resource throughout Milestones 1 and 2 of the CineVerse project.
+The team remains responsible for:
 
-AI contributed technical explanations, generated code, implementation suggestions, debugging assistance, interface improvements, security recommendations, and documentation drafts.
+- Understanding the submitted code.
+- Reviewing AI-generated implementations.
+- Correcting errors.
+- Testing application functionality.
+- Verifying security requirements.
+- Completing production deployment.
+- Explaining the application during the project presentation.
 
-The team acknowledges the use of AI-generated code and remains responsible for understanding, reviewing, testing, maintaining, and submitting the final application.
+## 11. AI Usage Declaration
 
-This documentation will be updated if additional AI assistance is used during testing, deployment, or final submission.
+ChatGPT was used as a supporting learning and development resource throughout Milestones 1 and 2 of CineVerse.
+
+AI contributed technical explanations, generated code, code corrections, implementation suggestions, debugging assistance, database configuration guidance, security recommendations, testing instructions, and documentation drafts.
+
+AI-generated code was incorporated into the application through the team's manual development workflow.
+
+The team acknowledges the use of AI-generated code and remains responsible for understanding, reviewing, testing, maintaining, presenting, and submitting the final application.
+
+This documentation will be updated if additional AI assistance is used during deployment, testing, or final submission.
 
 ---
 

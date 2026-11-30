@@ -1,11 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import MovieForm from "../components/MovieForm";
 import { getMovie, updateMovie } from "../services/movieApi";
 
 export default function EditMovie() {
   const { id } = useParams();
+
+  return <EditMovieContent key={id} id={id} />;
+}
+
+function EditMovieContent({ id }) {
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -15,11 +20,6 @@ export default function EditMovie() {
 
   useEffect(() => {
     let active = true;
-
-    setLoading(true);
-    setError("");
-    setMovie(null);
-
     getMovie(id)
       .then((data) => {
         if (active) setMovie(data);

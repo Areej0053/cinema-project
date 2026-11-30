@@ -1,41 +1,57 @@
-import { createContext, useContext, useState, useEffect } from "react";
 
-const AuthContext = createContext();
+import { useState, useEffect } from "react";
+import { AuthContext } from "./useAuth";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/+$/, "");
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
 
-  // check current user
-  const checkAuth = async () => {
-    setAuthError(null);
+  useEffect(() => {
+    let active = true;
 
-    try {
-      const response = await fetch(`${API_URL}/auth/me`, {
-        credentials: "include"
+    fetch(`${API_URL}/auth/me`, {
+      credentials: "include"
+    })
+      .then(async (response) => {
+        if (response.status === 401) {
+          return null;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not check authentication");
+        }
+
+        const data = await response.json();
+        return data.user;
+      })
+      .then((user) => {
+        if (active) {
+          setUser(user);
+          setAuthError(null);
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setUser(null);
+          setAuthError(error.message);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
       });
 
-      if (response.status === 401) {
-        setUser(null);
-      } else if (response.ok) {
-        const data = await response.json();
-        setUser(data.user);
-      } else {
-        throw new Error("Could not check authentication");
-      }
-    } catch (error) {
-      setUser(null);
-      setAuthError(error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  // register new user
   const register = async (name, email, password) => {
     const response = await fetch(`${API_URL}/auth/register`, {
       method: "POST",
@@ -55,7 +71,6 @@ export function AuthProvider({ children }) {
     return data;
   };
 
-  // login user
   const login = async (email, password) => {
     const response = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
@@ -78,7 +93,6 @@ export function AuthProvider({ children }) {
     return data;
   };
 
-  // logout user
   const logout = async () => {
     const response = await fetch(`${API_URL}/auth/logout`, {
       method: "POST",
@@ -93,10 +107,6 @@ export function AuthProvider({ children }) {
     setAuthError(null);
   };
 
-  useEffect(() => {
-    checkAuth();
-  }, []);
-
   return (
     <AuthContext.Provider
       value={{
@@ -104,7 +114,6 @@ export function AuthProvider({ children }) {
         setUser,
         loading,
         authError,
-        checkAuth,
         register,
         login,
         logout
@@ -113,8 +122,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

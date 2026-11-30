@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { getMovie, getMovies, deleteMovie } from "../services/movieApi";
 import collections from "../data/collections";
 import MovieGrid from "../components/MovieGrid";

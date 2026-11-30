@@ -17,10 +17,16 @@ const movieSchema = new mongoose.Schema(
       required: [true, 'Movie genre is required'],
       trim: true,
     },
-    releaseYear: {
-      type: Number,
-      required: [true, 'Release year is required'],
-    },
+ releaseYear: {
+  type: Number,
+  required: [true, 'Release year is required'],
+  min: 1888,
+  max: 2100,
+  validate: {
+    validator: Number.isInteger,
+    message: 'Release year must be a whole number',
+  },
+},
     rating: {
       type: Number,
       min: 0,

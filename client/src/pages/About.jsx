@@ -1,7 +1,7 @@
 
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import movies from "../data/movies";
-import collections from "../data/collections";
+import { getMovies } from "../services/movieApi";
 import "../styles/about.css";
 
 const features = [
@@ -21,7 +21,7 @@ const features = [
     icon: "🍿",
     title: "Discover Movie Collections",
     description:
-      "Explore complete movie franchises and follow your favorite characters through every chapter of their stories."
+      "Explore movie franchises and follow your favorite characters through every chapter of their stories."
   },
   {
     icon: "⭐",
@@ -34,28 +34,59 @@ const features = [
 const team = [
   {
     name: "Areej",
-    role: "Authentication & Project Integration",
+    role: "Authentication & System Integration",
     icon: "💻",
     description:
-      "Worked on the Login and Register interfaces and helped bring the project together."
+      "Worked on user authentication, authorization, session management, security, and system integration."
   },
   {
     name: "Waed",
-    role: "Movie Discovery & Explore",
+    role: "Frontend & API Integration",
     icon: "🎞️",
     description:
-      "Developed the movie browsing experience, including movie cards, searching, filtering, and sorting."
+      "Worked on movie components, frontend API integration, searching, filtering, and dynamic movie data."
   },
   {
     name: "Sara",
-    role: "Navigation & About",
-    icon: "🎨",
+    role: "Backend & Database Development",
+    icon: "🗄️",
     description:
-      "Created the navigation experience and contributed to the About page."
+      "Worked on MongoDB integration, backend development, the Movie model, and CRUD API operations."
   }
 ];
 
 export default function About() {
+  const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    getMovies()
+      .then((data) => {
+        if (active) setMovies(data);
+      })
+      .catch(() => {
+        if (active) setError("Unable to load movie statistics.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const collectionCount = new Set(
+    movies.map((movie) => movie.collection).filter(Boolean)
+  ).size;
+
+  const genreCount = new Set(
+    movies.map((movie) => movie.genre).filter(Boolean)
+  ).size;
+
   return (
     <main className="about-page">
       <section className="about-hero">
@@ -105,10 +136,10 @@ export default function About() {
           </p>
 
           <p>
-            Built using React, CineVerse combines modern
-            web development with a cinematic design to
-            create a smooth and responsive browsing
-            experience.
+            Built using MongoDB, Express.js, React, and Node.js,
+            CineVerse combines full-stack web development with
+            a cinematic design to create a smooth and responsive
+            movie discovery experience.
           </p>
         </div>
 
@@ -121,24 +152,32 @@ export default function About() {
         </div>
       </section>
 
-      <section className="about-stats">
+      <section className="about-stats" aria-busy={loading}>
         <div>
-          <strong>{movies.length}+</strong>
+          <strong>{loading || error ? "—" : movies.length}</strong>
           <span>Movies to Discover</span>
+
+          {loading && <span>Loading statistics...</span>}
+
+          {error && <span role="alert">{error}</span>}
+
+          {!loading && !error && movies.length === 0 && (
+            <span>No movies available yet.</span>
+          )}
         </div>
 
         <div>
-          <strong>{collections.length}</strong>
+          <strong>{loading || error ? "—" : collectionCount}</strong>
           <span>Movie Collections</span>
         </div>
 
         <div>
-          <strong>{new Set(movies.map(movie => movie.genre)).size}</strong>
+          <strong>{loading || error ? "—" : genreCount}</strong>
           <span>Movie Genres</span>
         </div>
 
         <div>
-          <strong>3</strong>
+          <strong>{team.length}</strong>
           <span>Team Members</span>
         </div>
       </section>
