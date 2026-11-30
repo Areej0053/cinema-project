@@ -13,16 +13,23 @@ The original Milestone 1 documentation has been preserved to demonstrate the dev
 
 ## 🌐 Live Website
 
-### Milestone 1
+### React Frontend
 
 https://cinema-project-axjy.onrender.com/
 
-### Milestone 2
+### Express Backend
 
-- Frontend: Pending deployment.
-- Backend API: Pending deployment.
+https://cineverse-api-z96l.onrender.com/
 
-The links will be updated after successful deployment and testing.
+### REST API Base URL
+
+https://cineverse-api-z96l.onrender.com/api
+
+### API Health Check
+
+https://cineverse-api-z96l.onrender.com/api/health
+
+The application is deployed using Render and MongoDB Atlas.
 
 ## 💻 GitHub Repository
 
@@ -175,6 +182,7 @@ cinema-project/
 │   └── package.json
 ├── .gitignore
 ├── AI-USE.md
+├── AI-USE-MILESTONE-1.md
 ├── README-MILESTONE-1.md
 └── README.md
 ```
@@ -199,6 +207,8 @@ The backend handles authentication, authorization, validation, and database oper
 
 MongoDB stores users, movies, and authentication sessions.
 
+The frontend and backend are deployed separately on Render and communicate through HTTPS.
+
 ## 🚀 How to Run Locally
 
 ### Prerequisites
@@ -216,7 +226,7 @@ git clone https://github.com/Areej0053/cinema-project.git
 cd cinema-project
 ```
 
-During Milestone 2 integration, use the following branch:
+The Milestone 2 integration branch is:
 
 ```bash
 git checkout milestone-2-integration
@@ -287,7 +297,7 @@ Frontend URL:
 
 http://localhost:5173/
 
-Both servers must remain running during development.
+Both servers must remain running during local development.
 
 ## 🌱 Database Seeding
 
@@ -330,6 +340,10 @@ The running application retrieves movies from MongoDB rather than the original l
 
 ## 🔌 REST API Endpoints
 
+Production API base URL:
+
+https://cineverse-api-z96l.onrender.com/api
+
 ### Authentication API
 
 | Method | Endpoint | Description |
@@ -354,6 +368,10 @@ The running application retrieves movies from MongoDB rather than the original l
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Check backend availability |
+
+The public movie catalog can be accessed at:
+
+https://cineverse-api-z96l.onrender.com/api/movies
 
 ## 🗄️ Database Models
 
@@ -383,6 +401,10 @@ Stores:
 
 The owner field references a registered user.
 
+Movie ratings must be between 0 and 10.
+
+Movie release years must be integers between 1888 and 2100.
+
 ### Sessions
 
 Authentication sessions are stored in MongoDB using connect-mongo.
@@ -404,14 +426,26 @@ CineVerse implements:
 - Server-side input validation.
 - Environment variables for sensitive configuration.
 - Git ignore rules for private environment files.
+- Restricted MongoDB database permissions.
+- MongoDB network access restrictions.
 
 Movie ownership is assigned by the server using the authenticated user's identity.
 
 Hiding frontend controls is not the only authorization mechanism. The backend independently verifies permissions.
 
+### Authorization Rules
+
+| Operation | Guest | Authenticated User | Movie Owner |
+|---|---|---|---|
+| Browse movies | Yes | Yes | Yes |
+| View movie details | Yes | Yes | Yes |
+| Create movies | No | Yes | Yes |
+| Edit a specific movie | No | No, unless owner | Yes |
+| Delete a specific movie | No | No, unless owner | Yes |
+
 ## 🧪 Testing and Verification
 
-### Authentication Testing
+### Local Authentication Testing
 
 - User registration.
 - User login.
@@ -421,7 +455,7 @@ Hiding frontend controls is not the only authorization mechanism. The backend in
 - Duplicate email rejection.
 - Protected route navigation.
 
-### Movie Management Testing
+### Local Movie Management Testing
 
 - Movie creation.
 - Movie retrieval.
@@ -446,7 +480,7 @@ Hiding frontend controls is not the only authorization mechanism. The backend in
 | Check | Result |
 |---|---|
 | Frontend ESLint | Passed |
-| Production build | Passed |
+| Production frontend build | Passed |
 | Frontend dependency audit | 0 reported vulnerabilities |
 | Backend dependency audit | 0 reported vulnerabilities |
 | Git whitespace verification | Passed |
@@ -454,8 +488,36 @@ Hiding frontend controls is not the only authorization mechanism. The backend in
 | Local CRUD testing | Passed |
 | Local authentication testing | Passed |
 | Local ownership testing | Passed |
+| Invalid movie ID handling | Verified |
 
-Production deployment verification and remaining security edge-case tests are pending.
+### Additional Security Testing
+
+Additional direct API testing was performed for:
+
+- Unauthenticated movie creation.
+- Requests from unauthorized origins.
+- Invalid movie IDs.
+- Invalid movie release years.
+
+Some exact HTTP response codes were not retained in the testing records.
+
+### Production Verification
+
+Both the React frontend and Express backend were successfully deployed on Render.
+
+The deployed application was manually checked for:
+
+- Retrieval of the original 43 movies.
+- Movie search, filtering, and sorting.
+- Movie details and collections.
+- User registration.
+- User login and logout.
+- Session persistence.
+- Movie creation, editing, and deletion.
+- Ownership-based interface restrictions.
+- Navigation and direct route refresh.
+
+Production test completion was reported during manual testing. No automated end-to-end test suite is included.
 
 ## 🏗️ Production Build
 
@@ -474,18 +536,27 @@ client/dist/
 
 ## ☁️ Deployment
 
-Milestone 2 uses Render for application hosting and MongoDB Atlas for cloud database storage.
+CineVerse is deployed using Render for application hosting and MongoDB Atlas for cloud database storage.
 
 ### Frontend — Render Static Site
+
+Live URL:
+
+https://cinema-project-axjy.onrender.com/
 
 Deployment configuration:
 
 - Root directory: `client`
 - Build command: `npm ci && npm run build`
 - Publish directory: `dist`
-- Environment variable: `VITE_API_URL`
 
-React Router requires the following rewrite rule:
+Production environment variable:
+
+```env
+VITE_API_URL=https://cineverse-api-z96l.onrender.com/api
+```
+
+React Router uses the following rewrite rule:
 
 - Source: `/*`
 - Destination: `/index.html`
@@ -493,23 +564,30 @@ React Router requires the following rewrite rule:
 
 ### Backend — Render Web Service
 
+Live URL:
+
+https://cineverse-api-z96l.onrender.com/
+
 Deployment configuration:
 
 - Root directory: `server`
 - Build command: `npm ci`
 - Start command: `npm start`
-- Health check path: `/api/health`
+- Health check endpoint: `/api/health`
 
-Required production environment variables:
+Production environment variables:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 SESSION_SECRET=your_secure_random_session_secret
-CLIENT_URL=your_deployed_frontend_url
+CLIENT_URL=https://cinema-project-axjy.onrender.com
 NODE_ENV=production
+NODE_VERSION=24
 ```
 
-The backend uses the port provided by the hosting environment.
+The backend uses the port provided by Render.
+
+Database credentials and session secrets are configured privately in the Render dashboard.
 
 ### Database — MongoDB Atlas
 
@@ -519,11 +597,17 @@ MongoDB Atlas provides persistent cloud storage for:
 - Movies.
 - Authentication sessions.
 
-Milestone 2 deployment URLs will be added after successful deployment and testing.
+Render outbound IP address ranges are authorized through MongoDB Atlas Network Access.
 
-## ⚠️ Development Notes
+The database is not configured to allow unrestricted network access.
 
-On some local networks, MongoDB Atlas SRV DNS resolution may fail.
+## 🔧 Deployment Troubleshooting
+
+During development and deployment, several technical issues were encountered and resolved.
+
+### Local MongoDB DNS Resolution
+
+The local development environment experienced MongoDB Atlas SRV DNS resolution errors.
 
 The following temporary command can be used from the server directory when the normal startup command fails specifically because of DNS resolution:
 
@@ -532,6 +616,33 @@ node -e "require('dns').setServers(['8.8.8.8','8.8.4.4']); require('./server.js'
 ```
 
 This is a local troubleshooting workaround, not a required production configuration.
+
+### Production MongoDB Connection String
+
+The initial backend deployment encountered a MongoParseError.
+
+The issue was resolved by copying the correctly formatted MongoDB connection string into the Render environment configuration.
+
+### Production Database Network Access
+
+The backend subsequently encountered a MongooseServerSelectionError.
+
+The issue was resolved by authorizing the Render outbound IP address ranges in MongoDB Atlas.
+
+The backend deployment succeeded after these configuration corrections.
+
+### React Production Build
+
+React ESLint issues were resolved by improving authentication context organization and asynchronous state handling.
+
+The final frontend lint and production build completed successfully.
+
+## ⚠️ Known Limitations
+
+- Render Free services may require additional startup time after periods of inactivity.
+- The local development network may require the temporary MongoDB DNS workaround.
+- The project uses manual functional testing rather than an automated end-to-end test suite.
+- Administrator roles, password reset, email verification, and file uploads are outside the required project scope.
 
 ## 📌 Project Development Progress
 
@@ -562,8 +673,9 @@ Full documentation:
 - Database seeding.
 - Improved validation and error handling.
 - Frontend and backend integration.
-
-Full-stack deployment and production testing are the final steps of Milestone 2.
+- Backend cloud deployment.
+- Frontend cloud deployment.
+- Manual production verification.
 
 ## 🔄 Milestone Comparison
 
@@ -587,12 +699,18 @@ Full-stack deployment and production testing are the final steps of Milestone 2.
 | Ownership authorization | No | Yes |
 | Cloud database | No | Yes |
 | Dynamic About statistics | No | Yes |
+| Frontend deployment | Yes | Yes |
+| Backend deployment | No | Yes |
 
 ## 🤖 AI Assistance
 
-AI tools were used to support development, debugging, code improvements, testing guidance, and documentation.
+AI tools were used to support development, code generation, debugging, code improvements, testing guidance, database configuration, deployment troubleshooting, and documentation.
 
-See [AI-USE.md](./AI-USE.md) for details about AI-assisted development.
+See [AI-USE.md](./AI-USE.md) for the complete AI usage declaration.
+
+Previous AI usage documentation:
+
+[AI-USE-MILESTONE-1.md](./AI-USE-MILESTONE-1.md)
 
 ## 🎓 Project Information
 
@@ -600,4 +718,7 @@ See [AI-USE.md](./AI-USE.md) for details about AI-assisted development.
 - Project Type: University Group Project
 - Current Milestone: 2
 - Architecture: MERN Stack
+- Frontend Hosting: Render Static Site
+- Backend Hosting: Render Web Service
+- Database Hosting: MongoDB Atlas
 - Team: Areej, Waed, and Sara
